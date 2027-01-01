@@ -1,0 +1,55 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'abdullahfahim139549@gmail.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    function isVisitor(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    match /visitors/{uid} {
+      allow get: if isAdmin() || isVisitor(uid);
+      allow list: if isAdmin();
+      allow create: if isVisitor(uid);
+      allow update: if isAdmin() || isVisitor(uid);
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        allow read: if isAdmin() || isVisitor(uid);
+        allow create: if isAdmin()
+          || (
+            isVisitor(uid)
+            && request.resource.data.sender == 'visitor'
+            && request.resource.data.text is string
+            && request.resource.data.text.size() > 0
+            && request.resource.data.text.size() <= 2000
+          );
+        allow update: if isAdmin() || isVisitor(uid);
+        allow delete: if isAdmin();
+      }
+    }
+
+    match /marketing/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /weblinks/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

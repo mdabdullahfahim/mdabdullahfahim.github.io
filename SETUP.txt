@@ -1,0 +1,29 @@
+SETUP (do these in order)
+
+1. Firebase console > project my-website-anonym-chat > Authentication > Sign-in method
+   Enable Google. Keep Anonymous enabled (the chat needs it).
+
+2. Authentication > Settings > Authorized domains. Add:
+   mdabdullahfahim.me
+   fahimabdullah.me
+   mdabdullahfahim.github.io
+
+3. Upload the website files to your site's main folder, replacing the old ones.
+   sw.js must be in the same folder as admin.html.
+   SETUP.txt and firestore.rules.txt do not need uploading.
+
+4. Open admin.html and sign in with abdullahfahim139549@gmail.com.
+
+5. Firestore Database > Rules: replace everything with firestore.rules.txt, then Publish.
+
+6. After Google sign-in works: disable Email/Password in Authentication,
+   and turn on 2-Step Verification for your Google account.
+
+7. In admin, press "Enable alerts" on each device.
+   Alerts arrive only while the admin page is open (a background tab is fine;
+   Android may pause it).
+
+8. In admin > Portfolio, add your marketing projects and website links.
+
+9. Google Search Console (https://search.google.com/search-console):
+   add https://mdabdullahfahim.me/ and submit sitemap.xml.
